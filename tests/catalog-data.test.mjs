@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {CHAMPIONS,SKIN_NAMES,POSITIONS,ROLE_ICONS} from '../web/catalog-data.mjs';
 
 test('every hosted champion and skin has an English display name',()=>{
- assert.equal(Object.keys(CHAMPIONS).length,173);assert.equal(Object.keys(SKIN_NAMES).length,2135);
+ assert.equal(Object.keys(CHAMPIONS).length,173);assert.equal(Object.keys(SKIN_NAMES).length,2139);
  assert.equal(SKIN_NAMES['neeko-50'],'Cafe Cuties Neeko');
  assert.equal(SKIN_NAMES['zoe-45'],'Cafe Cuties Zoe');
  assert.equal(SKIN_NAMES['sona-77'],'DJ Sona Ultimate Remix');

@@ -4,17 +4,17 @@ Atelier es un editor 3D de chromas para League of Legends. Abre una skin, cambia
 
 ![Qiyana Relámpago con el pelo negro, la armadura rosa y las gemas recoloreadas](docs/screenshots/trailer-qiyana.webp)
 
-El catálogo corresponde al parche **26.23** e incluye **173 campeones y 2.135 skins**. El editor se ejecuta en local y puede usarse sin conexión después de instalar los recursos.
+El catálogo corresponde al parche **26.24** e incluye **173 campeones y 2.139 skins**. El editor se ejecuta en local y puede usarse sin conexión después de instalar los recursos.
 
 ## Estado en partida
 
-**26 de noviembre de 2026.** El editor permite previsualizar y exportar chromas. Cargarlos en una partida depende de la compatibilidad del gestor de mods con el parche del juego y la versión de Vanguard.
+**10 de diciembre de 2026.** El editor permite previsualizar y exportar chromas del parche 26.24. Una prueba de usuario confirmó que un chroma de PROJECT: Command Line Yi volvió a funcionar en partida. La compatibilidad de otros chromas sigue dependiendo del gestor de mods, el parche y la versión de Vanguard.
 
 Riot anunció restricciones al acceso directo a la memoria del juego por aplicaciones de terceros. League Toolkit informó el 25 de noviembre de que Vanguard `1.19.3.22` y `1.19.3.23` impedían que su patcher se cargara en los equipos afectados. En esos equipos, el gestor puede aceptar un archivo `.fantome` aunque el chroma no aparezca en partida. [Aviso oficial de Riot](https://support.riotgames.com/en-us/riot/performance/game-memory-access-removed-for-third-party-apps) · [Comunicado de League Toolkit](https://github.com/orgs/LeagueToolkit/discussions/1101)
 
 ## Instalación local
 
-Necesitas Node.js 24 o posterior, Git, un navegador con WebGL y unos **22 GB libres** para guardar la descarga y los recursos extraídos. El instalador descarga automáticamente unos **10,4 GB** de modelos, texturas, máscaras, animaciones y archivos de exportación. Puedes clonar el repositorio e instalar estos recursos sin iniciar sesión en GitHub. [Release de recursos](https://github.com/uldrens0v/atelier/releases/tag/v1.0.0-local)
+Necesitas Node.js 24 o posterior, Git, un navegador con WebGL y unos **22 GB libres** para guardar la descarga y los recursos extraídos. El instalador descarga automáticamente unos **10,4 GB** de modelos, texturas, máscaras, animaciones y archivos de exportación. Puedes clonar el repositorio e instalar estos recursos sin iniciar sesión en GitHub. [Release de recursos](https://github.com/uldrens0v/atelier/releases/tag/v1.0.1-local)
 
 ```sh
 git clone https://github.com/uldrens0v/atelier.git
@@ -25,7 +25,9 @@ npm start
 
 Con el servidor en marcha, abre [Atelier en local](http://127.0.0.1:8789/pieces.html). Puedes editar y exportar aunque League of Legends no esté instalado en ese equipo.
 
-Si ya descargaste los archivos de la Release, guarda `asset-bundle.json` y los diez archivos `.tar` en la misma carpeta e indica su ruta al instalador.
+Si ya instalaste la versión anterior, ejecuta `git pull` y `npm run assets:install`. El instalador conserva los archivos anteriores y descarga los recursos nuevos, unos 30 MB.
+
+Para instalar desde los archivos descargados manualmente, reúne `asset-bundle.json` y el archivo `.tar` de la versión 1.0.1 junto a los diez archivos `.tar` de la [versión 1.0.0](https://github.com/uldrens0v/atelier/releases/tag/v1.0.0-local). Indica la ruta al instalador.
 
 ```sh
 npm run assets:install -- --from "./archivos-atelier"

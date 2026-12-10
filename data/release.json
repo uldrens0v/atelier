@@ -1,4 +1,5 @@
 {
   "repository": "uldrens0v/atelier",
-  "release": "v1.0.0-local"
+  "release": "v1.0.1-local",
+  "archiveOrder": "archive-order.bin"
 }

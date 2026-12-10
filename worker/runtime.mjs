@@ -19,7 +19,7 @@ export function makeApp(pages){return{async fetch(request,env){
  const path=decodeURIComponent(url.pathname).replace(/^\/+/, '');
  if(path.startsWith('__ingest/')){const response=await ingestAssets(request,env,path);if(response.ok&&path==='__ingest/asset-index.json')resetIndex();return response}
  if(request.method==='GET'&&path==='api/status'){
-  const data=env.BUCKET?await index(env):null;return reply({ready:!!data,champions:data?.champions??0,skins:data?.skins??0,exportMode:data?.exportMode??'palette_download',exportSkins:data?.exportSkins?.length??0,projectiles:data?.projectiles??null});
+  const data=env.BUCKET?await index(env):null;return reply({ready:!!data,gamePatch:data?.gamePatch??null,champions:data?.champions??0,skins:data?.skins??0,exportMode:data?.exportMode??'palette_download',exportSkins:data?.exportSkins?.length??0,projectiles:data?.projectiles??null});
  }
  if(request.method==='GET'&&/^api\/skins\/\w+-\d+$/.test(path)){
   try{

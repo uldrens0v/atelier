@@ -16,9 +16,18 @@ const release=JSON.parse(await readFile(path.join(root,'data/release.json'),'utf
 const catalogue=JSON.parse(gunzipSync(await readFile(path.join(root,'data/catalog.json.gz'))));
 const ids=new Set(Object.values(catalogue.files).map(record=>record[0]));
 const digestPattern=/^[a-f0-9]{64}$/;
+const releasePattern=/^v\d+\.\d+\.\d+-local$/;
+let expected=[...ids];
+if(release.archiveOrder){
+ const order=await readFile(path.join(root,'data',release.archiveOrder));
+ if(order.length%32)throw Error('Invalid archive object order.');
+ expected=Array.from({length:order.length/32},(_,i)=>order.subarray(i*32,(i+1)*32).toString('hex'));
+ const archived=new Set(expected);
+ if(archived.size!==expected.length||[...ids].some(id=>!archived.has(id)))throw Error('The archive order does not cover the catalogue.');
+}
 
 async function download(name,destination,part){
- const url=`https://github.com/${release.repository}/releases/download/${encodeURIComponent(release.release)}/${encodeURIComponent(name)}`;
+ const url=`https://github.com/${release.repository}/releases/download/${encodeURIComponent(part?.release??release.release)}/${encodeURIComponent(name)}`;
  console.log('Downloading '+name+'…');
  const response=await fetch(url);
  if(!response.ok||!response.body){
@@ -88,18 +97,18 @@ async function unpack(filename,part,expected){
 async function install(){
  await mkdir(objects,{recursive:true});
  if(!from)await mkdir(downloads,{recursive:true});
- const manifestPath=path.join(downloads,'asset-bundle.json');
+ const manifestPath=path.join(downloads,from?'asset-bundle.json':release.release+'-asset-bundle.json');
  if(!from&&!await exists(manifestPath))await download('asset-bundle.json',manifestPath);
  const bundle=JSON.parse(await readFile(manifestPath,'utf8'));
  if(bundle.repository!==release.repository||bundle.release!==release.release||
-    !Array.isArray(bundle.chunks)||bundle.objectCount!==ids.size||
+    !Array.isArray(bundle.chunks)||bundle.objectCount!==expected.length||(bundle.catalogueObjectCount??bundle.objectCount)!==ids.size||
     new Set(bundle.chunks.map(part=>part.name)).size!==bundle.chunks.length||
     bundle.chunks.some(part=>!/^atelier-assets-\d\d-of-\d\d\.tar$/.test(part.name)||!digestPattern.test(part.sha256)||
-     !Number.isSafeInteger(part.objects)||part.objects<1||!Number.isSafeInteger(part.size)||part.size<=0||part.size>=2*1024**3)||
-    bundle.chunks.reduce((count,part)=>count+part.objects,0)!==ids.size){
+     !Number.isSafeInteger(part.objects)||part.objects<1||!Number.isSafeInteger(part.size)||part.size<=0||part.size>=2*1024**3||
+     (part.release!==undefined&&!releasePattern.test(part.release)))||
+    bundle.chunks.reduce((count,part)=>count+part.objects,0)!==expected.length){
   throw Error('This bundle does not match the packaged catalogue.');
  }
- const expected=[...ids];
  let offset=0;
  for(const part of bundle.chunks){
   const sequence=expected.slice(offset,offset+part.objects);
